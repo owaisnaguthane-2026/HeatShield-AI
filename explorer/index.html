@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Map &amp; Geospatial Explorer — HEATSHIELD AI</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-banner" style="padding: 1.75rem 0 1.25rem;">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span><span>Geospatial Explorer</span>
+        </nav>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h1 style="font-size: 2rem; margin-bottom: 0.35rem;" data-i18n="explorer.title">World Map &amp; Geospatial Explorer</h1>
+            <p style="margin: 0; font-size: 0.95rem;" data-i18n="explorer.subtitle">
+              Interactive range-based geographic visualization using Leaflet.js. Only verified layers with ingested backend data are active.
+            </p>
+          </div>
+          <span class="badge badge--info">Range-Based Spatial Querying</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding: 2rem 0;">
+      <div class="container grid-sidebar">
+        <!-- Control & Info Panel -->
+        <aside style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="card">
+            <div class="form-group">
+              <label for="explorer-dataset" class="form-label" data-i18n="explorer.datasetLabel">Select Dataset</label>
+              <select id="explorer-dataset" class="form-control">
+                <option value="modis-lst">MODIS LST (MOD11A1 / MYD11A1)</option>
+                <option value="sentinel3-slstr">Sentinel-3 SLSTR LST</option>
+                <option value="era5-land">ERA5-Land Meteorological</option>
+                <option value="worldpop">WorldPop Population Density</option>
+                <option value="copernicus-dem">Copernicus DEM Elevation</option>
+                <option value="esa-worldcover">ESA WorldCover Land Cover</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <span class="form-label" data-i18n="explorer.layerLabel">Visualization Layer</span>
+              <div style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.875rem;">
+                <label><input type="radio" name="explorer-layer" data-dataset-id="modis-lst" checked /> Land Surface Temperature (LST)</label>
+                <label><input type="radio" name="explorer-layer" data-dataset-id="sentinel3-slstr" /> Satellite Observations</label>
+                <label><input type="radio" name="explorer-layer" data-dataset-id="era5-land" /> Meteorological Information</label>
+                <label><input type="radio" name="explorer-layer" data-dataset-id="copernicus-dem" /> Elevation</label>
+                <label><input type="radio" name="explorer-layer" data-dataset-id="worldpop" /> Population Density</label>
+                <label><input type="radio" name="explorer-layer" data-dataset-id="esa-worldcover" /> Land Cover</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card--sand">
+            <span class="eyebrow">Geographic Readout</span>
+            <dl style="margin: 0; font-size: 0.85rem; display: grid; gap: 0.6rem;">
+              <div>
+                <dt style="font-weight: 600;" data-i18n="explorer.zoomLabel">Zoom Level</dt>
+                <dd id="info-zoom" style="margin: 0; font-family: var(--hs-font-mono-label);">4</dd>
+              </div>
+              <div>
+                <dt style="font-weight: 600;" data-i18n="explorer.bboxLabel">Active Bounding Box</dt>
+                <dd id="info-bbox" style="margin: 0; font-family: var(--hs-font-mono-label); word-break: break-all;">—</dd>
+              </div>
+              <div>
+                <dt style="font-weight: 600;" data-i18n="explorer.coordsLabel">Selected Coordinates</dt>
+                <dd id="info-coords" style="margin: 0; font-family: var(--hs-font-mono-label);">Click map to inspect coordinates</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="card">
+            <span class="eyebrow">Legend &amp; Scale</span>
+            <p style="font-size: 0.82rem; margin-bottom: 0.5rem;">
+              Base Map: OpenStreetMap &bull; Metric scale bar shown at bottom-left of map.
+            </p>
+            <p style="font-size: 0.8rem; margin: 0; color: var(--hs-charcoal-500);" data-i18n="explorer.lstNote">
+              Scientific Note: Land Surface Temperature (LST) measures radiative skin temperature of the ground and is distinct from ambient air temperature.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Map Canvas & Status -->
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div id="explorer-loading" class="notice" hidden>
+            <span data-i18n="explorer.loading">Querying spatial range...</span>
+          </div>
+
+          <div id="explorer-status" class="notice notice--warn" role="status">
+            <span id="explorer-status-text" data-i18n="explorer.emptyState">
+              Data currently unavailable for the selected region and dataset. No fabricated heatmap is displayed.
+            </span>
+            <button type="button" id="explorer-retry" class="btn btn--secondary btn--sm" style="margin-left: 0.75rem;" hidden data-i18n="errors.retry">Retry Request</button>
+          </div>
+
+          <div class="card" style="padding: 0.5rem;">
+            <div id="explorer-map" style="height: 580px; width: 100%; border-radius: 6px;" aria-label="Interactive Geospatial World Map"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/map.js"></script>
+</body>
+</html>

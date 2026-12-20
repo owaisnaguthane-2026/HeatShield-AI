@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — HEATSHIELD AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <section class="page-banner" style="background-color: var(--hs-surface-alt);">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>About</span>
+        </nav>
+        <span class="eyebrow">Project Documentation</span>
+        <h1 class="editorial-heading" style="max-width: 780px;">About HEATSHIELD AI</h1>
+        <p style="max-width: 720px; font-size: 1.1rem;">
+          A structured environmental research initiative dedicated to transparent, reproducible analysis of surface and urban heat conditions.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-sidebar">
+        <aside class="card card--sand about-toc">
+          <span class="eyebrow">Contents</span>
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.9rem;">
+            <li><a href="#what-is">1. What is HEATSHIELD AI?</a></li>
+            <li><a href="#why-developed">2. Why Was This Project Developed?</a></li>
+            <li><a href="#problem">3. Problem Addressed</a></li>
+            <li><a href="#objectives">4. Research Objectives</a></li>
+            <li><a href="#technologies">5. Technologies &amp; Datasets</a></li>
+            <li><a href="#methodology">6. Research Methodology</a></li>
+            <li><a href="#limitations">7. Platform Limitations</a></li>
+            <li><a href="#who-does-what">8. Who Does What?</a></li>
+          </ul>
+        </aside>
+
+        <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+          <article id="what-is">
+            <h2 class="editorial-heading">1. What is HEATSHIELD AI?</h2>
+            <p>
+              HEATSHIELD AI is an engineering research platform focused on environmental heat intelligence, satellite data integration, and geospatial analysis. It is designed to organize multi-source Earth observation and meteorological datasets into a transparent, modular research workflow.
+            </p>
+          </article>
+
+          <article id="why-developed">
+            <h2 class="editorial-heading">2. Why Was This Project Developed?</h2>
+            <p>
+              Studying environmental heat requires combining datasets that originate from different sensors, spatial resolutions, and observation schedules. HEATSHIELD AI was initiated to establish a disciplined engineering foundation where data provenance, preprocessing quality, and scientific limitations are visible to researchers and visitors alike.
+            </p>
+          </article>
+
+          <article id="problem">
+            <h2 class="editorial-heading">3. What Problem Does It Address?</h2>
+            <p>
+              Many heat-monitoring dashboards conflate satellite-derived Land Surface Temperature (LST) with ambient air temperature, or present interpolated visualizations without disclosing cloud cover gaps or resolution mismatches. HEATSHIELD AI addresses this gap by enforcing strict data-quality documentation and honest availability reporting.
+            </p>
+          </article>
+
+          <article id="objectives">
+            <h2 class="editorial-heading">4. Research Objectives</h2>
+            <ul>
+              <li>Integrate verifiable satellite LST, meteorological reanalysis, land cover, elevation, and population datasets.</li>
+              <li>Standardize spatial resampling, temporal alignment, and cloud-masking workflows.</li>
+              <li>Provide range-based geospatial exploration without fabricated outputs.</li>
+              <li>Support six modular research workstreams as specifications are finalized.</li>
+            </ul>
+          </article>
+
+          <article id="technologies">
+            <h2 class="editorial-heading">5. Technologies &amp; Datasets Involved</h2>
+            <p>
+              The platform targets established scientific sources including NASA MODIS (MOD11A1/MYD11A1), ESA Copernicus Sentinel-3 SLSTR, ECMWF ERA5-Land, WorldPop, Copernicus DEM, and ESA WorldCover. The web interface is built with modular HTML/CSS/JavaScript, Leaflet.js for geospatial rendering, and a Node.js/Express API layer.
+            </p>
+          </article>
+
+          <article id="methodology">
+            <h2 class="editorial-heading">6. Overall Research Methodology</h2>
+            <p>
+              Our methodology follows a staged pipeline: source verification, cloud and quality-flag filtering, spatial and temporal alignment across heterogeneous grids, and feature extraction. Each stage is documented under <a href="/research/modules/multi-source-data-intelligence/">Module 1: Multi-Source Data Intelligence</a>.
+            </p>
+          </article>
+
+          <article id="limitations" class="notice notice--warn">
+            <h3 style="margin-bottom: 0.5rem;">7. Platform Limitations</h3>
+            <p style="margin-bottom: 0;">
+              HEATSHIELD AI is an active research platform. Several target datasets are currently marked as <em>Integration in progress</em> or <em>Data currently unavailable</em>, and Research Modules 2 through 6 are awaiting verified specifications. Outputs should not be used as emergency medical or operational weather advisories.
+            </p>
+          </article>
+
+          <article id="who-does-what" class="card">
+            <span class="eyebrow">Project Contributors</span>
+            <h2 class="editorial-heading">Who Does What?</h2>
+            <p>
+              HEATSHIELD AI is developed by a five-member student team at Vishwakarma Institute of Technology, Pune, India:
+            </p>
+            <ul>
+              <li><strong>Saad Parkar:</strong> Backend architecture, Role-Based Access Control (RBAC), authorization workflows, ML integration, and environmental dataset coordination.</li>
+              <li><strong>Om Kardile:</strong> Backend implementation, database management, dataset preparation, and ML data workflows.</li>
+              <li><strong>Omkar Arali:</strong> Environmental dataset preparation, machine learning development, and supporting backend implementation.</li>
+              <li><strong>Owais Naguthane:</strong> UI/UX testing, usability evaluation, navigation clarity, and visual consistency.</li>
+              <li><strong>Parag Bakhtani:</strong> UI validation, interaction testing, responsive layout checks, and usability feedback.</li>
+            </ul>
+            <a href="/team/" class="btn btn--secondary btn--sm">View Full Team &amp; Story</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

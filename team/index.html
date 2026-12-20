@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meet the people behind HEATSHIELD AI. Discover our team, responsibilities, research approach and project vision." />
+  <meta name="theme-color" content="#f7f6f1" />
+  <title>Team — Our People &amp; Story — HEATSHIELD AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+
+  <style>
+    /* ===================================
+       HEATSHIELD TEAM PAGE (Scoped)
+    =================================== */
+    .team-page {
+      background: #f7f6f1;
+      color: #222922;
+      font-family: 'Instrument Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .team-page * {
+      box-sizing: border-box;
+    }
+
+    .team-page .team-container {
+      width: min(1160px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    .team-page .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .team-page .team-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #62745e;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .team-page .team-kicker::before {
+      content: "";
+      width: 23px;
+      height: 1px;
+      background: #9b9d78;
+    }
+
+    .team-page .team-hero {
+      padding: 40px 0 85px;
+      background:
+        radial-gradient(ellipse at 85% 15%, #e9eddf 0, transparent 43%),
+        #f7f6f1;
+    }
+
+    .team-page .breadcrumbs {
+      margin-bottom: 40px;
+      color: #85887f;
+      font-size: 12px;
+    }
+
+    .team-page .breadcrumbs a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .team-page .hero-content {
+      max-width: 850px;
+    }
+
+    .team-page .hero-content h1 {
+      margin: 22px 0;
+      font-size: clamp(50px, 7.5vw, 92px);
+      font-weight: 500;
+      letter-spacing: -3px;
+      line-height: .96;
+      color: #252c25;
+    }
+
+    .team-page .hero-content h1 em {
+      color: #72836b;
+      font-weight: 400;
+    }
+
+    .team-page .hero-description {
+      max-width: 680px;
+      color: #6e746b;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .team-page .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 30px;
+      margin-top: 35px;
+      color: #697366;
+      font-size: 12px;
+    }
+
+    .team-page .hero-meta span {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .team-page .hero-meta span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #87977b;
+    }
+
+    .team-page .section {
+      padding: 80px 0;
+      background: transparent;
+    }
+
+    .team-page .section-heading {
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+
+    .team-page .section-heading h2 {
+      margin: 13px 0;
+      font-size: clamp(38px, 5vw, 56px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -1px;
+    }
+
+    .team-page .section-heading p {
+      color: #737970;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .team-page .story-section {
+      background: #fff;
+    }
+
+    .team-page .story-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .team-page .story-copy h2 {
+      font-size: clamp(40px, 5vw, 58px);
+      line-height: 1;
+      font-weight: 500;
+      margin: 20px 0;
+    }
+
+    .team-page .story-copy p {
+      color: #747a70;
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+
+    .team-page .story-note {
+      padding: 32px;
+      background: #f4f3ec;
+      border: 1px solid #e9e8df;
+      border-radius: 4px;
+    }
+
+    .team-page .story-note .serif {
+      font-size: 32px;
+      line-height: 1.2;
+      color: #53664d;
+    }
+
+    .team-page .story-note p {
+      margin-top: 18px;
+      color: #777d72;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* TEAM */
+    .team-page .team-section {
+      background: #f7f6f1;
+    }
+
+    .team-page .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .team-page .member-card {
+      padding: 28px;
+      min-height: 300px;
+      background: #fff;
+      border: 1px solid #eae9e2;
+      border-radius: 5px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .team-page .member-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px #252c2510;
+    }
+
+    .team-page .member-number {
+      color: #9a9e8b;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .team-page .member-card h3 {
+      margin: 24px 0 5px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1;
+      color: #283128;
+    }
+
+    .team-page .member-role {
+      color: #73836a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .team-page .member-card p {
+      margin-top: 18px;
+      color: #777d73;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .team-page .member-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .team-page .member-tags span {
+      padding: 6px 9px;
+      border-radius: 2px;
+      background: #f1f2ec;
+      color: #63705d;
+      font-size: 10px;
+    }
+
+    /* CONTRIBUTION */
+    .team-page .work-section {
+      background: #fff;
+    }
+
+    .team-page .work-list {
+      border-top: 1px solid #e8e9e1;
+    }
+
+    .team-page .work-row {
+      display: grid;
+      grid-template-columns: 65px 1fr 1.1fr;
+      gap: 25px;
+      padding: 27px 0;
+      border-bottom: 1px solid #e8e9e1;
+      align-items: start;
+    }
+
+    .team-page .work-index {
+      color: #9a9d8b;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+    }
+
+    .team-page .work-row h3 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 600;
+    }
+
+    .team-page .work-row p {
+      margin: 0;
+      color: #777d73;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* PROJECT IDENTITY */
+    .team-page .identity-section {
+      background: #eaece3;
+    }
+
+    .team-page .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .team-page .identity-card {
+      padding: 26px;
+      background: #f8f8f3;
+      border: 1px solid #e1e4d9;
+    }
+
+    .team-page .identity-card h3 {
+      margin: 16px 0 10px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+    }
+
+    .team-page .identity-card p {
+      color: #747a70;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .team-page .identity-symbol {
+      font-size: 20px;
+      color: #7d8c72;
+    }
+
+    /* LOCATION */
+    .team-page .location-section {
+      background: #fff;
+    }
+
+    .team-page .location-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding: 35px;
+      background: #f5f5ef;
+      border: 1px solid #e9e9e0;
+    }
+
+    .team-page .location-panel h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 37px;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+
+    .team-page .location-panel p {
+      color: #757b71;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .team-page .location-details {
+      display: grid;
+      gap: 15px;
+    }
+
+    .team-page .location-details div {
+      padding-bottom: 13px;
+      border-bottom: 1px solid #e3e5dc;
+    }
+
+    .team-page .location-details strong {
+      display: block;
+      color: #4f604b;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .team-page .location-details span {
+      display: block;
+      margin-top: 6px;
+      color: #747a70;
+      font-size: 13px;
+    }
+
+    /* CLOSING */
+    .team-page .closing-section {
+      padding: 90px 0;
+      text-align: center;
+      background: #f7f6f1;
+    }
+
+    .team-page .closing-section h2 {
+      max-width: 800px;
+      margin: 20px auto;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 6.5vw, 72px);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .team-page .closing-section p {
+      max-width: 600px;
+      margin: auto;
+      color: #777d73;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .team-page .language-control {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      color: #72796e;
+    }
+
+    .team-page .language-control select {
+      padding: 9px 30px 9px 12px;
+      border: 1px solid #dedfd5;
+      border-radius: 3px;
+      background: #fff;
+      color: #30392f;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    @media(max-width: 760px) {
+      .team-page .team-hero {
+        padding: 30px 0 65px;
+      }
+
+      .team-page .breadcrumbs {
+        margin-bottom: 30px;
+      }
+
+      .team-page .hero-content h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .team-page .section {
+        padding: 60px 0;
+      }
+
+      .team-page .story-grid,
+      .team-page .location-panel {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .team-page .team-grid,
+      .team-page .identity-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-page .member-card {
+        min-height: unset;
+      }
+
+      .team-page .work-row {
+        grid-template-columns: 35px 1fr;
+        gap: 12px;
+      }
+
+      .team-page .work-row p {
+        grid-column: 2;
+      }
+
+      .team-page .location-panel {
+        padding: 24px;
+      }
+
+      .team-page .language-control {
+        justify-content: flex-start;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      .team-page * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="team-page">
+
+    <!-- HERO -->
+    <section class="team-hero">
+      <div class="team-container">
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/" data-team-i18n="home">Home</a>
+          <span> / </span>
+          <span data-team-i18n="team">Team</span>
+        </nav>
+
+        <div class="language-control">
+          <label for="page-language" data-team-i18n="languageLabel">
+            Language
+          </label>
+          <select id="page-language" aria-label="Select page language">
+            <option value="en-IN">English (India)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+
+        <div class="hero-content">
+          <span class="team-kicker" data-team-i18n="heroKicker">
+            The people behind the project
+          </span>
+
+          <h1 class="serif">
+            <span data-team-i18n="heroLine1">A team driven</span><br />
+            <em data-team-i18n="heroLine2">by purpose.</em>
+          </h1>
+
+          <p class="hero-description" data-team-i18n="heroDescription">
+            We are the people behind HEATSHIELD AI — a collaborative
+            initiative bringing together software engineering,
+            geospatial intelligence, machine learning and thoughtful
+            design to better understand urban heat.
+          </p>
+
+          <div class="hero-meta">
+            <span data-team-i18n="metaTeam">Five contributors</span>
+            <span data-team-i18n="metaLocation">Pune, Maharashtra, India</span>
+            <span data-team-i18n="metaFocus">Research and technology</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="section story-section">
+      <div class="team-container story-grid">
+
+        <div class="story-copy">
+          <span class="team-kicker" data-team-i18n="storyKicker">
+            Our story
+          </span>
+
+          <h2 class="serif" data-team-i18n="storyTitle">
+            Technology with a reason to exist.
+          </h2>
+
+          <p data-team-i18n="storyP1">
+            HEATSHIELD AI is a collaborative project focused on
+            understanding urban heat through environmental data,
+            satellite observations and machine learning.
+          </p>
+
+          <p data-team-i18n="storyP2">
+            Our work brings together different technical
+            responsibilities. From backend architecture and
+            database management to dataset preparation, machine
+            learning and interface testing, every contribution
+            supports a shared engineering objective.
+          </p>
+
+          <p data-team-i18n="storyP3">
+            We believe that useful technology should be built
+            on transparent data, responsible engineering and
+            practical problem-solving.
+          </p>
+        </div>
+
+        <aside class="story-note">
+          <span class="team-kicker" data-team-i18n="principle">
+            Our principle
+          </span>
+
+          <div class="serif" data-team-i18n="quote">
+            Better understanding begins with better information.
+          </div>
+
+          <p data-team-i18n="quoteDescription">
+            We aim to connect environmental information with
+            meaningful analysis, accessible interfaces and
+            responsible technology.
+          </p>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section team-section">
+      <div class="team-container">
+
+        <div class="section-heading">
+          <span class="team-kicker" data-team-i18n="teamKicker">
+            The contributors
+          </span>
+
+          <h2 class="serif" data-team-i18n="teamTitle">
+            Meet the people.
+          </h2>
+
+          <p data-team-i18n="teamDescription">
+            Five contributors, different areas of responsibility
+            and one shared project. Our team combines engineering,
+            data intelligence and user-centred testing.
+          </p>
+        </div>
+
+        <div class="team-grid">
+
+          <article class="member-card">
+            <span class="member-number">01 / TEAM</span>
+            <h3>Saad Parkar</h3>
+            <span class="member-role" data-team-i18n="saadRole">
+              Backend &amp; Access Control
+            </span>
+            <p data-team-i18n="saadDescription">
+              Contributes to backend architecture, role-based
+              access control (RBAC), authorization workflows,
+              machine learning integration and environmental
+              dataset coordination.
+            </p>
+            <div class="member-tags">
+              <span>RBAC</span>
+              <span>Backend</span>
+              <span>Machine Learning</span>
+              <span>Data Integration</span>
+            </div>
+          </article>
+
+          <article class="member-card">
+            <span class="member-number">02 / TEAM</span>
+            <h3>Om Kardile</h3>
+            <span class="member-role" data-team-i18n="omRole">
+              Backend &amp; Database
+            </span>
+            <p data-team-i18n="omDescription">
+              Contributes to backend implementation, database
+              management, dataset preparation and data-related
+              machine learning workflows.
+            </p>
+            <div class="member-tags">
+              <span>Backend</span>
+              <span>Database</span>
+              <span>Datasets</span>
+              <span>ML Support</span>
+            </div>
+          </article>
+
+          <article class="member-card">
+            <span class="member-number">03 / TEAM</span>
+            <h3>Omkar Arali</h3>
+            <span class="member-role" data-team-i18n="omkarRole">
+              Data &amp; ML Development
+            </span>
+            <p data-team-i18n="omkarDescription">
+              Contributes to environmental dataset preparation,
+              machine learning development and supporting
+              backend implementation.
+            </p>
+            <div class="member-tags">
+              <span>Data Preparation</span>
+              <span>Machine Learning</span>
+              <span>Backend</span>
+            </div>
+          </article>
+
+          <article class="member-card">
+            <span class="member-number">04 / TEAM</span>
+            <h3>Owais Naguthane</h3>
+            <span class="member-role" data-team-i18n="owaisRole">
+              UI/UX Testing
+            </span>
+            <p data-team-i18n="owaisDescription">
+              Focuses on interface testing, usability evaluation,
+              navigation clarity, visual consistency and
+              identifying user experience issues.
+            </p>
+            <div class="member-tags">
+              <span>UI Testing</span>
+              <span>UX Evaluation</span>
+              <span>Usability</span>
+            </div>
+          </article>
+
+          <article class="member-card">
+            <span class="member-number">05 / TEAM</span>
+            <h3>Parag Bakhtani</h3>
+            <span class="member-role" data-team-i18n="paragRole">
+              UI/UX Testing
+            </span>
+            <p data-team-i18n="paragDescription">
+              Contributes to user interface validation,
+              interaction testing, responsive layout checks
+              and overall usability feedback.
+            </p>
+            <div class="member-tags">
+              <span>UI Testing</span>
+              <span>Responsive Testing</span>
+              <span>UX Feedback</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPONSIBILITIES -->
+    <section class="section work-section">
+      <div class="team-container">
+
+        <div class="section-heading">
+          <span class="team-kicker" data-team-i18n="workKicker">
+            How we work
+          </span>
+
+          <h2 class="serif" data-team-i18n="workTitle">
+            Responsibilities that connect.
+          </h2>
+
+          <p data-team-i18n="workDescription">
+            Our work is divided into interconnected technical
+            areas. The output of one area supports the next.
+          </p>
+        </div>
+
+        <div class="work-list">
+
+          <div class="work-row">
+            <span class="work-index">01</span>
+            <h3 data-team-i18n="work1Title">Access &amp; Backend</h3>
+            <p data-team-i18n="work1Description">
+              Saad contributes to RBAC, authorization,
+              backend architecture and integration.
+              Om Kardile and Omkar Arali contribute to
+              backend implementation.
+            </p>
+          </div>
+
+          <div class="work-row">
+            <span class="work-index">02</span>
+            <h3 data-team-i18n="work2Title">Database &amp; Data</h3>
+            <p data-team-i18n="work2Description">
+              Om Kardile contributes to database management
+              and data preparation. Omkar Arali supports
+              dataset preparation and data workflows.
+              Saad contributes to dataset coordination.
+            </p>
+          </div>
+
+          <div class="work-row">
+            <span class="work-index">03</span>
+            <h3 data-team-i18n="work3Title">Machine Learning</h3>
+            <p data-team-i18n="work3Description">
+              Saad, Om Kardile and Omkar Arali contribute
+              to machine learning-related development,
+              data workflows and model integration.
+            </p>
+          </div>
+
+          <div class="work-row">
+            <span class="work-index">04</span>
+            <h3 data-team-i18n="work4Title">Interface &amp; Usability</h3>
+            <p data-team-i18n="work4Description">
+              Owais Naguthane and Parag Bakhtani focus on UI/UX testing,
+              responsive behaviour, navigation,
+              interaction quality and usability feedback.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT IDENTITY -->
+    <section class="section identity-section">
+      <div class="team-container">
+
+        <div class="section-heading">
+          <span class="team-kicker" data-team-i18n="identityKicker">
+            What defines us
+          </span>
+
+          <h2 class="serif" data-team-i18n="identityTitle">
+            More than a collection of modules.
+          </h2>
+        </div>
+
+        <div class="identity-grid">
+
+          <article class="identity-card">
+            <span class="identity-symbol">01</span>
+            <h3 data-team-i18n="identity1Title">Data Integrity</h3>
+            <p data-team-i18n="identity1Description">
+              Environmental insights should be supported
+              by traceable datasets, responsible processing
+              and transparent data handling.
+            </p>
+          </article>
+
+          <article class="identity-card">
+            <span class="identity-symbol">02</span>
+            <h3 data-team-i18n="identity2Title">Responsible Engineering</h3>
+            <p data-team-i18n="identity2Description">
+              Secure access, structured backend systems,
+              maintainable code and thoughtful technical
+              decisions matter.
+            </p>
+          </article>
+
+          <article class="identity-card">
+            <span class="identity-symbol">03</span>
+            <h3 data-team-i18n="identity3Title">Usable Technology</h3>
+            <p data-team-i18n="identity3Description">
+              Technology should communicate clearly.
+              Testing and usability help make complex
+              information more accessible.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="section location-section">
+      <div class="team-container">
+
+        <div class="section-heading">
+          <span class="team-kicker" data-team-i18n="locationKicker">
+            Our roots &amp; research
+          </span>
+          <h2 class="serif" data-team-i18n="locationTitle">
+            Based in Pune. Looking at urban heat.
+          </h2>
+        </div>
+
+        <div class="location-panel">
+
+          <div>
+            <span class="team-kicker" data-team-i18n="baseLabel">
+              Team base
+            </span>
+
+            <h3 data-team-i18n="baseTitle">
+              Pune, Maharashtra, India.
+            </h3>
+
+            <p data-team-i18n="baseDescription">
+              HEATSHIELD AI is developed by a student team
+              based in Pune, Maharashtra, India, with a focus
+              on environmental data intelligence and
+              urban heat research.
+            </p>
+          </div>
+
+          <div class="location-details">
+
+            <div>
+              <strong data-team-i18n="institutionLabel">
+                Academic association
+              </strong>
+              <span>Vishwakarma Institute of Technology, Pune</span>
+            </div>
+
+            <div>
+              <strong data-team-i18n="researchLabel">
+                Pilot research cities
+              </strong>
+              <span>Pune, Maharashtra &middot; Ahmedabad, Gujarat</span>
+            </div>
+
+            <div>
+              <strong data-team-i18n="countryLabel">
+                Country
+              </strong>
+              <span>India</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="closing-section">
+      <div class="team-container">
+
+        <span class="team-kicker" data-team-i18n="closingKicker">
+          The work continues
+        </span>
+
+        <h2 data-team-i18n="closingTitle">
+          Built through collaboration. Driven by understanding.
+        </h2>
+
+        <p data-team-i18n="closingDescription">
+          HEATSHIELD AI represents our collective effort
+          to learn, research, engineer and build technology
+          around a real environmental challenge.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script>
+    const teamTranslations = {
+      "en-IN": {},
+      "en-GB": {},
+      hi: {
+        home: "होम",
+        team: "टीम",
+        languageLabel: "भाषा",
+        heroKicker: "इस परियोजना के पीछे की टीम",
+        heroLine1: "एक उद्देश्य से",
+        heroLine2: "प्रेरित टीम।",
+        heroDescription: "हम HEATSHIELD AI के पीछे की टीम हैं। हम शहरी गर्मी को बेहतर ढंग से समझने के लिए सॉफ्टवेयर इंजीनियरिंग, भू-स्थानिक डेटा, मशीन लर्निंग और डिजाइन को एक साथ लाते हैं।",
+        metaTeam: "पाँच योगदानकर्ता",
+        metaLocation: "पुणे, महाराष्ट्र, भारत",
+        metaFocus: "अनुसंधान और तकनीक",
+        storyKicker: "हमारी कहानी",
+        storyTitle: "उद्देश्यपूर्ण तकनीक।",
+        storyP1: "HEATSHIELD AI एक सहयोगात्मक परियोजना है, जिसका उद्देश्य पर्यावरणीय डेटा, उपग्रह अवलोकनों और मशीन लर्निंग के माध्यम से शहरी गर्मी को समझना है।",
+        storyP2: "हमारी टीम बैकएंड आर्किटेक्चर, डेटाबेस प्रबंधन, डेटा तैयारी, मशीन लर्निंग और इंटरफेस परीक्षण जैसे विभिन्न क्षेत्रों में काम करती है।",
+        storyP3: "हम मानते हैं कि उपयोगी तकनीक पारदर्शी डेटा, जिम्मेदार इंजीनियरिंग और व्यावहारिक समस्या-समाधान पर आधारित होनी चाहिए।",
+        principle: "हमारा सिद्धांत",
+        quote: "बेहतर समझ की शुरुआत बेहतर जानकारी से होती है।",
+        quoteDescription: "हम पर्यावरणीय जानकारी को उपयोगी विश्लेषण, सरल इंटरफेस और जिम्मेदार तकनीक से जोड़ना चाहते हैं।",
+        teamKicker: "योगदानकर्ता",
+        teamTitle: "हमारी टीम से मिलिए।",
+        teamDescription: "पाँच सदस्य, अलग-अलग जिम्मेदारियाँ और एक साझा परियोजना।",
+        saadRole: "बैकएंड और एक्सेस कंट्रोल",
+        saadDescription: "बैकएंड आर्किटेक्चर, RBAC, ऑथराइजेशन, मशीन लर्निंग इंटीग्रेशन और पर्यावरणीय डेटा समन्वय में योगदान।",
+        omRole: "बैकएंड और डेटाबेस",
+        omDescription: "बैकएंड, डेटाबेस प्रबंधन, डेटा तैयारी और मशीन लर्निंग से जुड़े डेटा वर्कफ़्लो में योगदान।",
+        omkarRole: "डेटा और मशीन लर्निंग",
+        omkarDescription: "पर्यावरणीय डेटासेट की तैयारी, मशीन लर्निंग विकास और बैकएंड कार्यान्वयन में योगदान।",
+        owaisRole: "UI/UX परीक्षण",
+        owaisDescription: "इंटरफेस परीक्षण, उपयोगिता मूल्यांकन, नेविगेशन और डिजाइन की गुणवत्ता पर ध्यान।",
+        paragRole: "UI/UX परीक्षण",
+        paragDescription: "इंटरफेस सत्यापन, रिस्पॉन्सिव लेआउट परीक्षण और उपयोगकर्ता अनुभव पर प्रतिक्रिया।",
+        workKicker: "हम कैसे काम करते हैं",
+        workTitle: "जुड़ी हुई जिम्मेदारियाँ।",
+        workDescription: "हमारे कार्य अलग-अलग तकनीकी क्षेत्रों में विभाजित हैं।",
+        work1Title: "एक्सेस और बैकएंड",
+        work1Description: "साद RBAC, ऑथराइजेशन और बैकएंड आर्किटेक्चर में योगदान देते हैं। ओम और ओमकार बैकएंड कार्यान्वयन में योगदान देते हैं।",
+        work2Title: "डेटाबेस और डेटा",
+        work2Description: "ओम डेटाबेस और डेटा तैयारी में योगदान देते हैं। ओमकार डेटासेट तैयारी में और साद डेटा समन्वय में योगदान देते हैं।",
+        work3Title: "मशीन लर्निंग",
+        work3Description: "साद, ओम और ओमकार मशीन लर्निंग विकास और डेटा वर्कफ़्लो में योगदान देते हैं।",
+        work4Title: "इंटरफेस और उपयोगिता",
+        work4Description: "ओवैस और पराग UI/UX परीक्षण, नेविगेशन और उपयोगिता प्रतिक्रिया पर ध्यान देते हैं।",
+        identityKicker: "हमारी पहचान",
+        identityTitle: "सिर्फ मॉड्यूल से बढ़कर।",
+        identity1Title: "डेटा की विश्वसनीयता",
+        identity1Description: "पारदर्शी डेटा और जिम्मेदार प्रोसेसिंग।",
+        identity2Title: "जिम्मेदार इंजीनियरिंग",
+        identity2Description: "सुरक्षित एक्सेस, व्यवस्थित बैकएंड और बेहतर तकनीकी निर्णय।",
+        identity3Title: "उपयोगी तकनीक",
+        identity3Description: "सरल इंटरफेस और बेहतर उपयोगकर्ता अनुभव।",
+        locationKicker: "हमारा आधार और अनुसंधान",
+        locationTitle: "पुणे में आधारित। शहरी गर्मी पर केंद्रित।",
+        baseLabel: "टीम का आधार",
+        baseTitle: "पुणे, महाराष्ट्र, भारत।",
+        baseDescription: "HEATSHIELD AI पुणे स्थित एक छात्र टीम द्वारा विकसित किया जा रहा है।",
+        institutionLabel: "शैक्षणिक संबद्धता",
+        researchLabel: "पायलट अनुसंधान शहर",
+        countryLabel: "देश",
+        closingKicker: "काम जारी है",
+        closingTitle: "सहयोग से निर्मित। समझ से प्रेरित।",
+        closingDescription: "HEATSHIELD AI एक वास्तविक पर्यावरणीय चुनौती पर अनुसंधान, इंजीनियरिंग और तकनीक बनाने का हमारा सामूहिक प्रयास है।"
+      },
+      mr: {
+        home: "मुख्यपृष्ठ",
+        team: "संघ",
+        languageLabel: "भाषा",
+        heroKicker: "या प्रकल्पामागील टीम",
+        heroLine1: "एका उद्देशाने",
+        heroLine2: "प्रेरित टीम.",
+        heroDescription: "आम्ही HEATSHIELD AI या प्रकल्पामागील टीम आहोत. शहरी उष्णता अधिक चांगल्या प्रकारे समजून घेण्यासाठी आम्ही सॉफ्टवेअर अभियांत्रिकी, भू-स्थानिक माहिती, मशीन लर्निंग आणि डिझाइन एकत्र आणतो.",
+        metaTeam: "पाच योगदानकर्ते",
+        metaLocation: "पुणे, महाराष्ट्र, भारत",
+        metaFocus: "संशोधन आणि तंत्रज्ञान",
+        storyKicker: "आमची कहाणी",
+        storyTitle: "उद्देशपूर्ण तंत्रज्ञान.",
+        storyP1: "HEATSHIELD AI हा पर्यावरणीय डेटा, उपग्रह निरीक्षणे आणि मशीन लर्निंगच्या माध्यमातून शहरी उष्णता समजून घेण्यावर केंद्रित असलेला सहयोगी प्रकल्प आहे.",
+        storyP2: "बॅकएंड आर्किटेक्चर, डेटाबेस व्यवस्थापन, डेटा तयारी, मशीन लर्निंग आणि इंटरफेस चाचणी अशा विविध क्षेत्रांत आमची टीम काम करते.",
+        storyP3: "उपयुक्त तंत्रज्ञान पारदर्शक डेटा, जबाबदार अभियांत्रिकी आणि व्यावहारिक समस्या सोडवण्यावर आधारित असावे, असा आमचा विश्वास आहे.",
+        principle: "आमचे तत्त्व",
+        quote: "चांगल्या समजुतीची सुरुवात चांगल्या माहितीपासून होते.",
+        quoteDescription: "पर्यावरणीय माहितीला अर्थपूर्ण विश्लेषण, सोपा इंटरफेस आणि जबाबदार तंत्रज्ञानाशी जोडणे हे आमचे उद्दिष्ट आहे.",
+        teamKicker: "योगदानकर्ते",
+        teamTitle: "आमच्या टीमला भेटा.",
+        teamDescription: "पाच सदस्य, वेगवेगळ्या जबाबदाऱ्या आणि एक सामायिक प्रकल्प.",
+        saadRole: "बॅकएंड आणि प्रवेश नियंत्रण",
+        saadDescription: "बॅकएंड आर्किटेक्चर, RBAC, ऑथरायझेशन, मशीन लर्निंग एकत्रीकरण आणि पर्यावरणीय डेटा समन्वयामध्ये योगदान.",
+        omRole: "बॅकएंड आणि डेटाबेस",
+        omDescription: "बॅकएंड, डेटाबेस व्यवस्थापन, डेटा तयारी आणि मशीन लर्निंगशी संबंधित डेटा प्रक्रियांमध्ये योगदान.",
+        omkarRole: "डेटा आणि मशीन लर्निंग",
+        omkarDescription: "पर्यावरणीय डेटासेटची तयारी, मशीन लर्निंग विकास आणि बॅकएंड अंमलबजावणीमध्ये योगदान.",
+        owaisRole: "UI/UX चाचणी",
+        owaisDescription: "इंटरफेस चाचणी, वापर सुलभतेचे मूल्यांकन, नेव्हिगेशन आणि डिझाइनच्या गुणवत्तेवर लक्ष.",
+        paragRole: "UI/UX चाचणी",
+        paragDescription: "इंटरफेस पडताळणी, रिस्पॉन्सिव्ह लेआउट चाचणी आणि वापरकर्ता अनुभवाबाबत अभिप्राय.",
+        workKicker: "आम्ही कसे काम करतो",
+        workTitle: "एकमेकांशी जोडलेल्या जबाबदाऱ्या.",
+        workDescription: "आमचे काम विविध तांत्रिक क्षेत्रांमध्ये विभागलेले आहे.",
+        work1Title: "प्रवेश आणि बॅकएंड",
+        work1Description: "साद RBAC, ऑथरायझेशन आणि बॅकएंड आर्किटेक्चरमध्ये योगदान देतात. ओम आणि ओमकार बॅकएंड अंमलबजावणीमध्ये योगदान देतात.",
+        work2Title: "डेटाबेस आणि डेटा",
+        work2Description: "ओम डेटाबेस आणि डेटा तयारीमध्ये योगदान देतात. ओमकार डेटासेट तयारीमध्ये आणि साद डेटा समन्वयामध्ये योगदान देतात.",
+        work3Title: "मशीन लर्निंग",
+        work3Description: "साद, ओम आणि ओमकार मशीन लर्निंग विकास आणि डेटा प्रक्रियांमध्ये योगदान देतात.",
+        work4Title: "इंटरफेस आणि वापर सुलभता",
+        work4Description: "ओवैस आणि पराग UI/UX चाचणी, नेव्हिगेशन आणि वापर सुलभतेबाबत अभिप्राय देतात.",
+        identityKicker: "आमची ओळख",
+        identityTitle: "केवळ मॉड्यूल्सपेक्षा अधिक.",
+        identity1Title: "डेटाची विश्वासार्हता",
+        identity1Description: "पारदर्शक डेटा आणि जबाबदार प्रक्रिया.",
+        identity2Title: "जबाबदार अभियांत्रिकी",
+        identity2Description: "सुरक्षित प्रवेश, व्यवस्थित बॅकएंड आणि योग्य तांत्रिक निर्णय.",
+        identity3Title: "उपयुक्त तंत्रज्ञान",
+        identity3Description: "सोपे इंटरफेस आणि उत्तम वापरकर्ता अनुभव.",
+        locationKicker: "आमचा आधार आणि संशोधन",
+        locationTitle: "पुण्यात आधारित. शहरी उष्णतेवर लक्ष केंद्रित.",
+        baseLabel: "टीमचे ठिकाण",
+        baseTitle: "पुणे, महाराष्ट्र, भारत.",
+        baseDescription: "HEATSHIELD AI हा पुणे येथे आधारित विद्यार्थी टीमद्वारे विकसित केला जात आहे.",
+        institutionLabel: "शैक्षणिक संलग्नता",
+        researchLabel: "प्रायोगिक संशोधन शहरे",
+        countryLabel: "देश",
+        closingKicker: "काम सुरूच आहे",
+        closingTitle: "सहकार्यातून निर्मित. समजुतीतून प्रेरित.",
+        closingDescription: "HEATSHIELD AI हा एका वास्तविक पर्यावरणीय समस्येवर संशोधन, अभियांत्रिकी आणि तंत्रज्ञान विकसित करण्याचा आमचा सामूहिक प्रयत्न आहे."
+      }
+    };
+
+    const languageSelect = document.getElementById("page-language");
+    const englishDefaults = {};
+
+    document.querySelectorAll("[data-team-i18n]").forEach((el) => {
+      englishDefaults[el.dataset.teamI18n] = el.textContent.trim();
+    });
+
+    function applyTeamLanguage(language) {
+      const normalized = language === "hi-IN" ? "hi" : language === "mr-IN" ? "mr" : language;
+      const dictionary = teamTranslations[normalized] || {};
+
+      if (languageSelect && ["en-IN", "en-GB", "hi", "mr"].includes(normalized)) {
+        languageSelect.value = normalized;
+      }
+
+      document.querySelectorAll("[data-team-i18n]").forEach((el) => {
+        const key = el.dataset.teamI18n;
+        if (normalized === "en-IN" || normalized === "en-GB" || normalized === "en-US") {
+          el.textContent = englishDefaults[key] || el.textContent;
+          return;
+        }
+        if (dictionary[key]) {
+          el.textContent = dictionary[key];
+        }
+      });
+    }
+
+    languageSelect.addEventListener("change", (e) => applyTeamLanguage(e.target.value));
+    document.addEventListener("heatshield:langchange", (e) => applyTeamLanguage(e.detail.lang));
+
+    languageSelect.value = "en-IN";
+    applyTeamLanguage("en-IN");
+  </script>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

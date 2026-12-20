@@ -1,0 +1,188 @@
+/* ==========================================================================
+   HEATSHIELD AI — Design System Tokens & Base Typography
+   Clean scientific UI: Space Grotesk, Instrument Sans, Space Mono
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --hs-surface: #f8fafc;
+  --hs-surface-container: #ffffff;
+  --hs-surface-alt: #f1f5f9;
+  --hs-bg: #f8fafc;
+
+  /* Ink / Text */
+  --hs-on-surface: #0f172a;
+  --hs-on-surface-variant: #475569;
+  --hs-charcoal-900: #0f172a;
+  --hs-charcoal-700: #334155;
+  --hs-charcoal-500: #475569;
+
+  /* Borders */
+  --hs-outline: #e2e8f0;
+  --hs-outline-subtle: #cbd5e1;
+  --hs-border: #e2e8f0;
+  --hs-border-strong: #cbd5e1;
+
+  /* Brand & Thermal Accents */
+  --hs-primary: #0ea5e9;
+  --hs-primary-text: #0369a1;
+  --hs-primary-container: #e0f2fe;
+
+  --hs-accent: #f97316;
+  --hs-accent-hover: #ea580c;
+  --hs-accent-container: #ffedd5;
+  --hs-on-accent-container: #9a3412;
+
+  /* Amber Notice Strip */
+  --hs-amber-surface: #fef3c7;
+  --hs-on-amber-surface: #78350f;
+  --hs-amber-outline: #fde68a;
+
+  /* Heat Scale */
+  --hs-heat-cool: #0ea5e9;
+  --hs-heat-mild: #fef08a;
+  --hs-heat-warm: #f97316;
+  --hs-heat-hot: #ef4444;
+
+  /* Status Colors */
+  --hs-status-info: #0369a1;
+  --hs-status-info-bg: #e0f2fe;
+  --hs-status-warn: #78350f;
+  --hs-status-warn-bg: #fef3c7;
+  --hs-status-error: #991b1b;
+  --hs-status-error-bg: #fee2e2;
+  --hs-status-ok: #0369a1;
+  --hs-status-ok-bg: #e0f2fe;
+
+  /* Typography */
+  --hs-font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --hs-font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --hs-font-mono-label: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Radii */
+  --hs-space-1: 0.25rem;
+  --hs-space-2: 0.5rem;
+  --hs-space-3: 0.75rem;
+  --hs-space-4: 1rem;
+  --hs-space-5: 1.25rem;
+  --hs-space-6: 1.5rem;
+  --hs-space-8: 2rem;
+  --hs-space-10: 2.5rem;
+  --hs-space-12: 3rem;
+  --hs-space-16: 4rem;
+
+  --hs-radius-sm: 4px;
+  --hs-radius-md: 8px;
+  --hs-radius-lg: 12px;
+
+  /* Elevation */
+  --hs-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --hs-shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+
+  /* Layout */
+  --hs-max-width: 1140px;
+  --hs-header-height: 64px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--hs-font-sans);
+  color: var(--hs-on-surface);
+  background-color: var(--hs-surface);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+article[id], section[id] {
+  scroll-margin-top: 138px;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 var(--hs-space-3);
+  font-family: var(--hs-font-display);
+  color: var(--hs-on-surface);
+  line-height: 1.22;
+  font-weight: 600;
+}
+
+h1 { font-size: 2.5rem; letter-spacing: -0.025em; }
+h2 { font-size: 1.75rem; letter-spacing: -0.015em; }
+h3 { font-size: 1.125rem; font-weight: 500; }
+h4 { font-size: 1rem; font-weight: 500; }
+
+p {
+  margin: 0 0 var(--hs-space-4);
+  color: var(--hs-on-surface-variant);
+}
+
+a {
+  color: var(--hs-primary-text);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--hs-primary);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eyebrow {
+  font-family: var(--hs-font-mono-label);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--hs-primary-text);
+  display: inline-block;
+  margin-bottom: var(--hs-space-2);
+}
+
+.editorial-heading {
+  font-family: var(--hs-font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-value {
+  font-family: var(--hs-font-mono-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.heat-scale-bar {
+  background: linear-gradient(90deg, #0ea5e9 0%, #fef08a 38%, #f97316 72%, #ef4444 100%);
+}

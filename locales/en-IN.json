@@ -1,0 +1,94 @@
+{
+  "lang": "en-IN",
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "research": "Research",
+    "dataSources": "Data Sources",
+    "explorer": "Explorer",
+    "team": "Team",
+    "searchPlaceholder": "Search platform...",
+    "searchClear": "Clear search",
+    "noResults": "No matching pages or datasets found.",
+    "menu": "Menu"
+  },
+  "hero": {
+    "eyebrow": "Environmental Intelligence & Geospatial Research",
+    "title": "Scientific Heat Intelligence Built on Traceable Data",
+    "subtitle": "HEATSHIELD AI is an environmental research platform integrating satellite observations, meteorological records, and geospatial datasets to study surface and urban heat conditions transparently.",
+    "ctaResearch": "Explore Research",
+    "ctaExplorer": "Explore Geospatial Data"
+  },
+  "home": {
+    "overviewEyebrow": "Project Overview",
+    "overviewTitle": "Purpose & Research Scope",
+    "overviewBody": "HEATSHIELD AI supports structured investigation into environmental heat patterns. Rather than presenting unverified forecasts or synthetic metrics, the platform focuses on traceable satellite data integration, spatial alignment, and transparent reporting of data availability.",
+    "modulesEyebrow": "Research Architecture",
+    "modulesTitle": "Six Research Modules",
+    "modulesSubtitle": "Our scientific framework is organized into six modular workstreams. Module 1 is actively documented; Modules 2 through 6 are structured and awaiting verified research specifications.",
+    "sourcesEyebrow": "Traceable Inputs",
+    "sourcesTitle": "Integrated & Target Data Sources",
+    "sourcesSubtitle": "Every dataset listed on HEATSHIELD AI includes its source organization, spatial resolution, and honest integration status.",
+    "previewEyebrow": "Geospatial Interface",
+    "previewTitle": "World Map Explorer Preview",
+    "previewBody": "Explore geographic regions with range-based spatial filtering and layer controls. Where raster or observation tiles are not yet ingested, the explorer displays an honest empty state.",
+    "previewCta": "Open World Map Explorer",
+    "methodEyebrow": "Scientific Approach",
+    "methodTitle": "Research Methodology",
+    "methodBody": "We separate Land Surface Temperature (LST) from near-surface air temperature, document cloud masking and spatial resampling steps, and maintain strict separation between development test fixtures and verified research outputs.",
+    "teamEyebrow": "Contributors",
+    "teamTitle": "Team & Responsibilities",
+    "teamBody": "Project roles are documented transparently without fabricated credentials or unverified claims.",
+    "teamCta": "View Team & Roles"
+  },
+  "status": {
+    "integrationInProgress": "Integration in progress",
+    "dataUnavailable": "Data currently unavailable",
+    "pendingSpec": "Pending specification",
+    "activeModule": "Active documentation"
+  },
+  "explorer": {
+    "title": "World Map & Geospatial Explorer",
+    "subtitle": "Interactive range-based geographic visualization using Leaflet.js. Only verified layers with ingested backend data are active.",
+    "datasetLabel": "Select Dataset",
+    "layerLabel": "Visualization Layer",
+    "zoomLabel": "Zoom Level",
+    "bboxLabel": "Active Bounding Box",
+    "coordsLabel": "Selected Coordinates",
+    "loading": "Querying spatial range...",
+    "emptyState": "Data currently unavailable for the selected region and dataset. No fabricated heatmap is displayed.",
+    "lstNote": "Scientific Note: Land Surface Temperature (LST) measures radiative skin temperature of the ground and is distinct from ambient air temperature.",
+    "errorFetch": "Unable to reach geospatial data service. Please retry."
+  },
+  "consent": {
+    "bannerTitle": "Cookie & Privacy Preferences",
+    "bannerText": "HEATSHIELD AI uses essential cookies for session preferences and language selection. Optional analytics remain disabled unless you provide explicit consent.",
+    "acceptAll": "Accept All",
+    "rejectOptional": "Reject Optional",
+    "customize": "Customize Preferences",
+    "savePreferences": "Save Preferences",
+    "savedMsg": "Your preferences have been saved."
+  },
+  "errors": {
+    "404Title": "404 — Page Not Found",
+    "404Body": "The requested research page or resource could not be located.",
+    "403Title": "403 — Access Restricted",
+    "403Body": "You do not have permission to access this protected resource.",
+    "503Title": "503 — Service Temporarily Unavailable",
+    "503Body": "The HEATSHIELD AI service is temporarily unavailable due to maintenance or system load.",
+    "returnHome": "Return Home",
+    "retry": "Retry Request"
+  },
+  "footer": {
+    "description": "Scientific research platform for environmental heat intelligence, satellite data integration, and transparent geospatial analysis.",
+    "colPlatform": "Platform",
+    "colResearch": "Research",
+    "colLegal": "Legal & Governance",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "cookies": "Cookie Preferences",
+    "consentLink": "Privacy Consent",
+    "maintenance": "System Status",
+    "copyright": "© 2026 HEATSHIELD AI Research Project. All rights reserved."
+  }
+}

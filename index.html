@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEATSHIELD AI — Environmental Heat Intelligence &amp; Geospatial Research</title>
+  <meta name="description" content="Scientific research platform for environmental heat intelligence, satellite observations, and transparent geospatial analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- A. Hero Section: 2-Column with Focal LST Pixel Grid Illustration -->
+    <section class="section" style="padding: 4rem 0;">
+      <div class="container grid-2" style="align-items: center; gap: 3rem;">
+        <div>
+          <span class="eyebrow" data-i18n="hero.eyebrow">Environmental Intelligence &amp; Geospatial Research</span>
+          <h1 data-i18n="hero.title">Scientific Heat Intelligence Built on Traceable Data</h1>
+          <p style="font-size: 1.05rem; max-width: 54ch; margin-bottom: 1.75rem;" data-i18n="hero.subtitle">
+            HEATSHIELD AI is an environmental research platform integrating satellite observations, meteorological records, and geospatial datasets to study surface and urban heat conditions transparently.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.875rem;">
+            <a href="/research/" class="btn btn--primary" data-i18n="hero.ctaResearch">Explore Research</a>
+            <a href="/explorer/" class="btn btn--secondary" data-i18n="hero.ctaExplorer">Explore Geospatial Data</a>
+          </div>
+        </div>
+
+        <!-- Right: White Panel with Focal Land Surface Temperature Grid (Illustrative Schema) -->
+        <figure class="card" style="margin: 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+            <figcaption style="font-size: 0.875rem; font-weight: 500; color: var(--hs-on-surface);">
+              Land surface temperature grid (illustrative QA schema)
+            </figcaption>
+            <span class="mono-value" style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">Sample UI &bull; QA masked</span>
+          </div>
+
+          <div id="lst-pixel-grid" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px;" role="img" aria-label="Illustrative 12 by 8 grid showing thermal gradient and hatched cloud-masked cells."></div>
+
+          <div style="margin-top: 1rem;">
+            <div class="heat-scale-bar" style="height: 8px; width: 100%; border-radius: 9999px;" aria-hidden="true"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+              <div class="mono-value" style="font-size: 0.75rem; color: var(--hs-on-surface-variant); display: flex; gap: 1rem;">
+                <span>Cool</span>
+                <span>Moderate</span>
+                <span style="color: var(--hs-on-surface);">Elevated</span>
+              </div>
+              <div style="display: inline-flex; align-items: center; gap: 0.45rem;">
+                <svg width="14" height="14" viewBox="0 0 16 16" style="border: 1px solid var(--hs-outline-subtle); border-radius: 3px;" aria-hidden="true">
+                  <defs>
+                    <pattern id="legend-hatch" width="5" height="5" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                      <line x1="0" y1="0" x2="0" y2="5" stroke="#64748b" stroke-width="1.5"></line>
+                    </pattern>
+                  </defs>
+                  <rect width="16" height="16" fill="#f1f5f9"></rect>
+                  <rect width="16" height="16" fill="url(#legend-hatch)"></rect>
+                </svg>
+                <span style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">Cloud-masked (no fill)</span>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- B. Six Modules, One Pipeline (Pale Blue-Grey Section) -->
+    <section class="section section--alt">
+      <div class="container">
+        <div style="margin-bottom: 1.75rem;">
+          <span class="eyebrow" data-i18n="home.modulesEyebrow">Research Architecture</span>
+          <h2 data-i18n="home.modulesTitle">Six Research Modules</h2>
+          <p style="max-width: 65ch; margin-bottom: 0;" data-i18n="home.modulesSubtitle">
+            Our scientific framework is organized into six modular workstreams. Module 1 is actively documented; Modules 2 through 6 are structured and awaiting verified research specifications.
+          </p>
+        </div>
+
+        <div class="grid-6">
+          <a href="/research/modules/multi-source-data-intelligence/" class="card card--active-module" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; text-decoration: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge badge--num badge--num-active">1</span>
+              <span class="badge badge--accent">Current</span>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Module 1</h3>
+              <p style="font-size: 0.8125rem; margin: 0;">Multi-source ingestion &amp; QA</p>
+            </div>
+          </a>
+
+          <a href="/research/modules/pending-module/?module=2" class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; text-decoration: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge badge--num badge--num-muted">2</span>
+              <span class="badge badge--neutral">Pending</span>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Module 2</h3>
+              <p style="font-size: 0.8125rem; margin: 0;">Specification pending</p>
+            </div>
+          </a>
+
+          <a href="/research/modules/pending-module/?module=3" class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; text-decoration: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge badge--num badge--num-muted">3</span>
+              <span class="badge badge--neutral">Pending</span>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Module 3</h3>
+              <p style="font-size: 0.8125rem; margin: 0;">Specification pending</p>
+            </div>
+          </a>
+
+          <a href="/research/modules/pending-module/?module=4" class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; text-decoration: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge badge--num badge--num-muted">4</span>
+              <span class="badge badge--neutral">Pending</span>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Module 4</h3>
+              <p style="font-size: 0.8125rem; margin: 0;">Specification pending</p>
+            </div>
+          </a>
+
+          <a href="/research/modules/pending-module/?module=5" class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; text-decoration: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge badge--num badge--num-muted">5</span>
+              <span class="badge badge--neutral">Pending</span>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Module 5</h3>
+              <p style="font-size: 0.8125rem; margin: 0;">Specification pending</p>
+            </div>
+          </a>
+
+          <a href="/research/modules/pending-module/?module=6" class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; text-decoration: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge badge--num badge--num-muted">6</span>
+              <span class="badge badge--neutral">Pending</span>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">Module 6</h3>
+              <p style="font-size: 0.8125rem; margin: 0;">Specification pending</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Module 1A Variable Overview (White Section — Honest Status, No Fake Metrics) -->
+    <section class="section section--white">
+      <div class="container">
+        <div style="margin-bottom: 1.75rem;">
+          <span class="eyebrow">Module 1A &bull; Target Environmental Variables</span>
+          <h2>Tracked Environmental Parameters</h2>
+          <p style="max-width: 65ch; margin-bottom: 0;">
+            Each variable below tracks a distinct physical quantity. Live numeric readouts remain unpopulated until backend dataset ingestion completes.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+            <div>
+              <span style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">Land surface temperature (LST)</span>
+              <div class="mono-value" style="font-size: 1.25rem; font-weight: 700; margin-top: 0.35rem;">Pending ingestion</div>
+            </div>
+            <div class="meter-track"><div class="meter-fill meter-fill--accent" style="width: 0%;"></div></div>
+            <span class="mono-value" style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">MODIS / Sentinel-3 &bull; 1 km</span>
+          </article>
+
+          <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+            <div>
+              <span style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">Near-surface air temperature</span>
+              <div class="mono-value" style="font-size: 1.25rem; font-weight: 700; margin-top: 0.35rem;">Pending ingestion</div>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width: 0%;"></div></div>
+            <span class="mono-value" style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">ERA5-Land 2 m &bull; ~9 km</span>
+          </article>
+
+          <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+            <div>
+              <span style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">Gridded population density</span>
+              <div class="mono-value" style="font-size: 1.25rem; font-weight: 700; margin-top: 0.35rem;">Unavailable</div>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width: 0%;"></div></div>
+            <span class="mono-value" style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">WorldPop &bull; 100 m / 1 km</span>
+          </article>
+
+          <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+            <div>
+              <span style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">Digital elevation</span>
+              <div class="mono-value" style="font-size: 1.25rem; font-weight: 700; margin-top: 0.35rem;">Unavailable</div>
+            </div>
+            <div class="meter-track"><div class="meter-fill" style="width: 0%;"></div></div>
+            <span class="mono-value" style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">Copernicus DEM &bull; 30 m</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Cloud & Missing Data Masking Strip -->
+    <section class="section section--alt" style="padding: 2.5rem 0;">
+      <div class="container">
+        <div class="card" style="border-style: dashed; border-color: var(--hs-outline-subtle); display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;">
+          <svg width="52" height="52" viewBox="0 0 56 56" style="border: 1px solid var(--hs-outline-subtle); border-radius: 4px; flex-shrink: 0;" aria-hidden="true">
+            <defs>
+              <pattern id="strip-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.5" stroke-opacity="0.7"></line>
+              </pattern>
+            </defs>
+            <rect width="56" height="56" fill="#f1f5f9"></rect>
+            <rect width="56" height="56" fill="url(#strip-hatch)"></rect>
+          </svg>
+          <div style="flex: 1; min-width: 260px;">
+            <h3 style="margin-bottom: 0.25rem;">Cloud and missing data masking</h3>
+            <p style="margin: 0; font-size: 0.9rem;">
+              Hatched cells indicate pixels excluded by satellite QA cloud or sensor flags. Masked observations are preserved as missing data rather than replaced with fabricated values.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Key Dataset Facts & Pixel Resolution Comparison -->
+    <section class="section">
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.75rem;">
+          <div>
+            <span class="eyebrow" data-i18n="home.sourcesEyebrow">Traceable Inputs</span>
+            <h2 data-i18n="home.sourcesTitle">Integrated &amp; Target Data Sources</h2>
+            <p style="margin: 0; max-width: 65ch;" data-i18n="home.sourcesSubtitle">
+              Every dataset listed on HEATSHIELD AI includes its source organization, spatial resolution, and honest integration status.
+            </p>
+          </div>
+          <a href="/data-sources/" class="btn btn--secondary btn--sm">View Full Registry</a>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--hs-outline); padding-bottom: 0.75rem; margin-bottom: 1.25rem;">
+            <h3 style="margin: 0;">Native spatial resolution comparison</h3>
+            <span class="mono-value" style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">10 m – ~9 km</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+            <div class="res-bar-row">
+              <span style="font-size: 0.875rem; font-weight: 500;">ESA WorldCover</span>
+              <div class="res-bar-track"><div class="res-bar-fill" style="width: 14%;"></div></div>
+              <span class="mono-value" style="font-size: 0.75rem; text-align: right;">10 m</span>
+            </div>
+            <div class="res-bar-row">
+              <span style="font-size: 0.875rem; font-weight: 500;">Copernicus DEM</span>
+              <div class="res-bar-track"><div class="res-bar-fill" style="width: 28%;"></div></div>
+              <span class="mono-value" style="font-size: 0.75rem; text-align: right;">30 m</span>
+            </div>
+            <div class="res-bar-row">
+              <span style="font-size: 0.875rem; font-weight: 500;">WorldPop</span>
+              <div class="res-bar-track"><div class="res-bar-fill" style="width: 45%;"></div></div>
+              <span class="mono-value" style="font-size: 0.75rem; text-align: right;">100 m</span>
+            </div>
+            <div class="res-bar-row">
+              <span style="font-size: 0.875rem; font-weight: 500;">MODIS &amp; Sentinel-3 LST</span>
+              <div class="res-bar-track"><div class="res-bar-fill" style="width: 72%;"></div></div>
+              <span class="mono-value" style="font-size: 0.75rem; text-align: right;">1 km</span>
+            </div>
+            <div class="res-bar-row">
+              <span style="font-size: 0.875rem; font-weight: 500;">ECMWF ERA5-Land</span>
+              <div class="res-bar-track"><div class="res-bar-fill" style="width: 94%;"></div></div>
+              <span class="mono-value" style="font-size: 0.75rem; text-align: right;">~9 km</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Source Organization</th>
+                <th>Spatial Resolution</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="home-datasets-tbody">
+              <tr><td colspan="4">Loading verified dataset registry...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Geospatial Explorer Preview & Methodology -->
+    <section class="section section--white">
+      <div class="container grid-2" style="align-items: center;">
+        <div>
+          <span class="eyebrow" data-i18n="home.previewEyebrow">Geospatial Interface</span>
+          <h2 data-i18n="home.previewTitle">World Map Explorer Preview</h2>
+          <p data-i18n="home.previewBody">
+            Explore geographic regions with range-based spatial filtering and layer controls. Where raster or observation tiles are not yet ingested, the explorer displays an honest empty state.
+          </p>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a href="/explorer/" class="btn btn--primary" data-i18n="home.previewCta">Open World Map Explorer</a>
+            <a href="/about/" class="btn btn--secondary">About &amp; Methodology</a>
+          </div>
+        </div>
+        <div class="card" style="padding: 0.75rem;">
+          <div id="home-map-preview" style="height: 300px; border-radius: 6px; border: 1px solid var(--hs-outline);" aria-label="Lightweight world map preview"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/js/main.js"></script>
+  <script type="module">
+    import { apiClient } from '/js/api.js';
+
+    // Render deterministic 12x8 illustrative LST pixel grid
+    const matrix = [
+      [0, 0, 1, 1, 1, 2, 2, 1, 1, 0, 0, 0],
+      [0, 1, 1, 2, 2, 2, 3, 2, 1, 1, 0, 0],
+      [0, 1, 2, 2, 3, 3, 3, 2, 2, -1, -1, 0],
+      [1, 1, 2, 3, 3, 3, 3, 3, -1, -1, -1, 1],
+      [1, 2, 2, 3, 3, 2, 3, 3, 2, -1, 1, 1],
+      [0, 1, 2, 2, 3, 2, 2, 3, 2, 1, 1, 0],
+      [0, 0, 1, 1, 2, 2, 1, 2, 1, 1, 0, 0],
+      [0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0]
+    ];
+    const colors = { 0: '#0ea5e9', 1: '#fef08a', 2: '#f97316', 3: '#ef4444' };
+    const grid = document.getElementById('lst-pixel-grid');
+    if (grid) {
+      const frag = document.createDocumentFragment();
+      for (let r = 0; r < matrix.length; r++) {
+        for (let c = 0; c < matrix[r].length; c++) {
+          const val = matrix[r][c];
+          const cell = document.createElement('div');
+          cell.style.aspectRatio = '1 / 1';
+          cell.style.borderRadius = '4px';
+          cell.style.overflow = 'hidden';
+          if (val === -1) {
+            cell.style.background = '#f1f5f9';
+            cell.style.border = '1px solid #cbd5e1';
+            cell.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 16 16" aria-hidden="true"><defs><pattern id="h-${r}-${c}" width="5" height="5" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="5" stroke="#64748b" stroke-width="1.5" stroke-opacity="0.7" /></pattern></defs><rect width="16" height="16" fill="url(#h-${r}-${c})" /></svg>`;
+          } else {
+            cell.style.backgroundColor = colors[val];
+          }
+          frag.appendChild(cell);
+        }
+      }
+      grid.appendChild(frag);
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const tbody = document.getElementById('home-datasets-tbody');
+      if (tbody) {
+        try {
+          const data = await apiClient.getDatasets();
+          tbody.innerHTML = data.datasets.slice(0, 4).map((ds) => {
+            const badgeClass = ds.status === 'Integration in progress' ? 'badge--info' : 'badge--warn';
+            return `
+              <tr>
+                <td><strong>${ds.name}</strong></td>
+                <td>${ds.organization}</td>
+                <td class="mono-value">${ds.resolution}</td>
+                <td><span class="badge ${badgeClass}">${ds.status}</span></td>
+              </tr>
+            `;
+          }).join('');
+        } catch (err) {
+          tbody.innerHTML = `<tr><td colspan="4">Data currently unavailable (${err.message}).</td></tr>`;
+        }
+      }
+
+      const previewEl = document.getElementById('home-map-preview');
+      if (previewEl && typeof L !== 'undefined') {
+        const previewMap = L.map(previewEl, { center: [20, 78], zoom: 3, scrollWheelZoom: false });
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(previewMap);
+      }
+    });
+  </script>
+</body>
+</html>

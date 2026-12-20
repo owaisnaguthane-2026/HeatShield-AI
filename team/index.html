@@ -31,7 +31,7 @@
     }
 
     .team-page .team-container {
-      width: min(1160px, calc(100% - 40px));
+      width: min(1600px, 92vw);
       margin: auto;
     }
 
@@ -76,7 +76,7 @@
     }
 
     .team-page .hero-content {
-      max-width: 850px;
+      max-width: 1080px;
     }
 
     .team-page .hero-content h1 {
@@ -429,6 +429,18 @@
       color: #30392f;
       font: inherit;
       cursor: pointer;
+    }
+
+    @media(max-width: 1080px) {
+      .team-page .team-grid,
+      .team-page .identity-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .team-page .story-grid,
+      .team-page .location-panel {
+        gap: 35px;
+      }
     }
 
     @media(max-width: 760px) {

@@ -17,7 +17,7 @@
   <div id="site-header-mount"></div>
 
   <main>
-    <!-- A. Hero Section: 2-Column with Focal LST Pixel Grid Illustration -->
+    <!-- A. Hero Section: 2-Column with Continuous Looping Video -->
     <section class="section" style="padding: 4rem 0;">
       <div class="container grid-2" style="align-items: center; gap: 3rem;">
         <div>
@@ -32,38 +32,40 @@
           </div>
         </div>
 
-        <!-- Right: White Panel with Focal Land Surface Temperature Grid (Illustrative Schema) -->
-        <figure class="card" style="margin: 0;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
-            <figcaption style="font-size: 0.875rem; font-weight: 500; color: var(--hs-on-surface);">
-              Land surface temperature grid (illustrative QA schema)
-            </figcaption>
-            <span class="mono-value" style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">Sample UI &bull; QA masked</span>
-          </div>
-
-          <div id="lst-pixel-grid" style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 5px;" role="img" aria-label="Illustrative 12 by 8 grid showing thermal gradient and hatched cloud-masked cells."></div>
-
-          <div style="margin-top: 1rem;">
-            <div class="heat-scale-bar" style="height: 8px; width: 100%; border-radius: 9999px;" aria-hidden="true"></div>
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
-              <div class="mono-value" style="font-size: 0.75rem; color: var(--hs-on-surface-variant); display: flex; gap: 1rem;">
-                <span>Cool</span>
-                <span>Moderate</span>
-                <span style="color: var(--hs-on-surface);">Elevated</span>
-              </div>
-              <div style="display: inline-flex; align-items: center; gap: 0.45rem;">
-                <svg width="14" height="14" viewBox="0 0 16 16" style="border: 1px solid var(--hs-outline-subtle); border-radius: 3px;" aria-hidden="true">
-                  <defs>
-                    <pattern id="legend-hatch" width="5" height="5" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                      <line x1="0" y1="0" x2="0" y2="5" stroke="#64748b" stroke-width="1.5"></line>
-                    </pattern>
-                  </defs>
-                  <rect width="16" height="16" fill="#f1f5f9"></rect>
-                  <rect width="16" height="16" fill="url(#legend-hatch)"></rect>
-                </svg>
-                <span style="font-size: 0.75rem; color: var(--hs-on-surface-variant);">Cloud-masked (no fill)</span>
-              </div>
-            </div>
+        <!-- Right: Continuous Looping Hero Video with Mute/Unmute Only -->
+        <figure class="card" style="margin: 0; padding: 0.65rem;">
+          <div class="hero-video-wrap" style="position: relative; border-radius: 8px; overflow: hidden; background-color: #0f172a; border: 1px solid var(--hs-outline);">
+            <video
+              id="hero-video"
+              src="./assets/media/heatshield-hero.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              disablepictureinpicture
+              style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; pointer-events: none;"
+              aria-label="HEATSHIELD AI project overview video"
+            ></video>
+            <button
+              type="button"
+              id="hero-video-audio-toggle"
+              aria-label="Unmute video audio"
+              aria-pressed="false"
+              style="position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.85rem; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.25); background-color: rgba(15, 23, 42, 0.82); color: #ffffff; font-family: var(--hs-font-sans); font-size: 0.8125rem; font-weight: 500; cursor: pointer; backdrop-filter: blur(4px);"
+            >
+              <svg id="hero-audio-icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <svg id="hero-audio-icon-unmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <span id="hero-audio-label">Unmute</span>
+            </button>
           </div>
         </figure>
       </div>
@@ -318,39 +320,31 @@
   <script type="module">
     import { apiClient } from './js/api.js';
 
-    // Render deterministic 12x8 illustrative LST pixel grid
-    const matrix = [
-      [0, 0, 1, 1, 1, 2, 2, 1, 1, 0, 0, 0],
-      [0, 1, 1, 2, 2, 2, 3, 2, 1, 1, 0, 0],
-      [0, 1, 2, 2, 3, 3, 3, 2, 2, -1, -1, 0],
-      [1, 1, 2, 3, 3, 3, 3, 3, -1, -1, -1, 1],
-      [1, 2, 2, 3, 3, 2, 3, 3, 2, -1, 1, 1],
-      [0, 1, 2, 2, 3, 2, 2, 3, 2, 1, 1, 0],
-      [0, 0, 1, 1, 2, 2, 1, 2, 1, 1, 0, 0],
-      [0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0]
-    ];
-    const colors = { 0: '#0ea5e9', 1: '#fef08a', 2: '#f97316', 3: '#ef4444' };
-    const grid = document.getElementById('lst-pixel-grid');
-    if (grid) {
-      const frag = document.createDocumentFragment();
-      for (let r = 0; r < matrix.length; r++) {
-        for (let c = 0; c < matrix[r].length; c++) {
-          const val = matrix[r][c];
-          const cell = document.createElement('div');
-          cell.style.aspectRatio = '1 / 1';
-          cell.style.borderRadius = '4px';
-          cell.style.overflow = 'hidden';
-          if (val === -1) {
-            cell.style.background = '#f1f5f9';
-            cell.style.border = '1px solid #cbd5e1';
-            cell.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 16 16" aria-hidden="true"><defs><pattern id="h-${r}-${c}" width="5" height="5" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="5" stroke="#64748b" stroke-width="1.5" stroke-opacity="0.7" /></pattern></defs><rect width="16" height="16" fill="url(#h-${r}-${c})" /></svg>`;
-          } else {
-            cell.style.backgroundColor = colors[val];
-          }
-          frag.appendChild(cell);
-        }
-      }
-      grid.appendChild(frag);
+    // Continuous hero video with Mute / Unmute voice control only (no pause/play)
+    const heroVideo = document.getElementById('hero-video');
+    const audioToggle = document.getElementById('hero-video-audio-toggle');
+    const iconMuted = document.getElementById('hero-audio-icon-muted');
+    const iconUnmuted = document.getElementById('hero-audio-icon-unmuted');
+    const audioLabel = document.getElementById('hero-audio-label');
+
+    if (heroVideo && audioToggle) {
+      heroVideo.play().catch(() => {});
+
+      // Keep video playing continuously
+      heroVideo.addEventListener('pause', () => {
+        if (!document.hidden) heroVideo.play().catch(() => {});
+      });
+
+      audioToggle.addEventListener('click', () => {
+        heroVideo.muted = !heroVideo.muted;
+        const isUnmuted = !heroVideo.muted;
+        audioToggle.setAttribute('aria-pressed', String(isUnmuted));
+        audioToggle.setAttribute('aria-label', isUnmuted ? 'Mute video audio' : 'Unmute video audio');
+        if (iconMuted) iconMuted.style.display = isUnmuted ? 'none' : 'block';
+        if (iconUnmuted) iconUnmuted.style.display = isUnmuted ? 'block' : 'none';
+        if (audioLabel) audioLabel.textContent = isUnmuted ? 'Mute' : 'Unmute';
+        if (heroVideo.paused) heroVideo.play().catch(() => {});
+      });
     }
 
     document.addEventListener('DOMContentLoaded', async () => {

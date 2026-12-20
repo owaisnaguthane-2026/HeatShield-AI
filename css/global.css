@@ -79,9 +79,21 @@
   --hs-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --hs-shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
 
-  /* Layout */
-  --hs-max-width: 1140px;
-  --hs-header-height: 64px;
+  /* Layout: Fluid across 14" / 16" laptops & tablets */
+  --hs-max-width: min(1640px, 92vw);
+  --hs-header-height: 68px;
+}
+
+@media (min-width: 1600px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --hs-max-width: 94vw;
+  }
 }
 
 *, *::before, *::after {
@@ -103,6 +115,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 main {
@@ -121,9 +134,9 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
-h1 { font-size: 2.5rem; letter-spacing: -0.025em; }
-h2 { font-size: 1.75rem; letter-spacing: -0.015em; }
-h3 { font-size: 1.125rem; font-weight: 500; }
+h1 { font-size: clamp(2rem, 3.1vw, 3.1rem); letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.45rem, 2.2vw, 2.05rem); letter-spacing: -0.015em; }
+h3 { font-size: clamp(1.05rem, 1.3vw, 1.25rem); font-weight: 500; }
 h4 { font-size: 1rem; font-weight: 500; }
 
 p {

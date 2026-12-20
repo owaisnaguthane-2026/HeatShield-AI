@@ -7,16 +7,16 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/global.css" />
-  <link rel="stylesheet" href="/css/layout.css" />
-  <link rel="stylesheet" href="/css/components.css" />
+<link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
 </head>
 <body>
   <div id="site-header-mount"></div>
   <main>
     <section class="page-banner">
       <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Cookie Preferences</span></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><span>Cookie Preferences</span></nav>
         <span class="eyebrow">ePrivacy &amp; Consent</span>
         <h1>Cookie Policy &amp; Preferences</h1>
         <p style="max-width: 720px;">Manage essential and optional cookies independently. Optional categories remain off by default until you explicitly enable them.</p>
@@ -60,9 +60,9 @@
     </section>
   </main>
   <div id="site-footer-mount"></div>
-  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="../js/main.js"></script>
   <script type="module">
-    import { getConsentPreferences, saveConsentPreferences } from '/js/consent.js';
+    import { getConsentPreferences, saveConsentPreferences } from '../js/consent.js';
 
     const form = document.getElementById('cookie-prefs-form');
     const analyticsEl = document.getElementById('pref-analytics');

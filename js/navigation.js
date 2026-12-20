@@ -1,8 +1,10 @@
+import { BASE, relPath } from './base.js';
+
 /**
  * Shared Header, Active Navigation Indicators, Transparency Strip, Cookie Banner & Footer
  */
 export function renderSharedChrome() {
-  const path = window.location.pathname;
+  const path = relPath();
 
   const isActive = (prefix) => {
     if (prefix === '/') return path === '/' || path === '/index.html';
@@ -14,18 +16,18 @@ export function renderSharedChrome() {
     headerTarget.innerHTML = `
       <header class="site-header">
         <div class="container site-header__inner">
-          <a href="/" class="brand-link" aria-label="HEATSHIELD AI Home">
+          <a href="${BASE}" class="brand-link" aria-label="HEATSHIELD AI Home">
             <span class="brand-dot" aria-hidden="true"></span>
             <span>HEATSHIELD AI</span>
           </a>
 
           <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
-            <a href="/" class="primary-nav__link ${isActive('/') ? 'is-active' : ''}" data-i18n="nav.home">Home</a>
-            <a href="/about/" class="primary-nav__link ${isActive('/about') ? 'is-active' : ''}" data-i18n="nav.about">About</a>
-            <a href="/research/" class="primary-nav__link ${isActive('/research') ? 'is-active' : ''}" data-i18n="nav.research">Research</a>
-            <a href="/data-sources/" class="primary-nav__link ${isActive('/data-sources') ? 'is-active' : ''}" data-i18n="nav.dataSources">Data Sources</a>
-            <a href="/explorer/" class="primary-nav__link ${isActive('/explorer') ? 'is-active' : ''}" data-i18n="nav.explorer">Explorer</a>
-            <a href="/team/" class="primary-nav__link ${isActive('/team') ? 'is-active' : ''}" data-i18n="nav.team">Team</a>
+            <a href="${BASE}" class="primary-nav__link ${isActive('/') ? 'is-active' : ''}" data-i18n="nav.home">Home</a>
+            <a href="${BASE}about/" class="primary-nav__link ${isActive('/about') ? 'is-active' : ''}" data-i18n="nav.about">About</a>
+            <a href="${BASE}research/" class="primary-nav__link ${isActive('/research') ? 'is-active' : ''}" data-i18n="nav.research">Research</a>
+            <a href="${BASE}data-sources/" class="primary-nav__link ${isActive('/data-sources') ? 'is-active' : ''}" data-i18n="nav.dataSources">Data Sources</a>
+            <a href="${BASE}explorer/" class="primary-nav__link ${isActive('/explorer') ? 'is-active' : ''}" data-i18n="nav.explorer">Explorer</a>
+            <a href="${BASE}team/" class="primary-nav__link ${isActive('/team') ? 'is-active' : ''}" data-i18n="nav.team">Team</a>
           </nav>
 
           <div class="header-controls">
@@ -58,7 +60,7 @@ export function renderSharedChrome() {
               <option value="mr-IN">मराठी</option>
             </select>
 
-            <a href="/research/modules/multi-source-data-intelligence/" class="btn btn--primary btn--sm" style="border-radius: 8px;">Module 1A</a>
+            <a href="${BASE}research/modules/multi-source-data-intelligence/" class="btn btn--primary btn--sm" style="border-radius: 8px;">Module 1A</a>
 
             <button
               type="button"
@@ -113,28 +115,28 @@ export function renderSharedChrome() {
             <div>
               <div class="footer-heading" data-i18n="footer.colPlatform">Platform</div>
               <ul class="footer-list">
-                <li><a href="/" data-i18n="nav.home">Home</a></li>
-                <li><a href="/about/" data-i18n="nav.about">About</a></li>
-                <li><a href="/explorer/" data-i18n="nav.explorer">Explorer</a></li>
-                <li><a href="/team/" data-i18n="nav.team">Team</a></li>
+                <li><a href="${BASE}" data-i18n="nav.home">Home</a></li>
+                <li><a href="${BASE}about/" data-i18n="nav.about">About</a></li>
+                <li><a href="${BASE}explorer/" data-i18n="nav.explorer">Explorer</a></li>
+                <li><a href="${BASE}team/" data-i18n="nav.team">Team</a></li>
               </ul>
             </div>
             <div>
               <div class="footer-heading" data-i18n="footer.colResearch">Research</div>
               <ul class="footer-list">
-                <li><a href="/research/" data-i18n="nav.research">Research</a></li>
-                <li><a href="/research/modules/multi-source-data-intelligence/">Module 1: Data Intelligence</a></li>
-                <li><a href="/data-sources/" data-i18n="nav.dataSources">Data Sources</a></li>
-                <li><a href="/maintenance/" data-i18n="footer.maintenance">System Status</a></li>
+                <li><a href="${BASE}research/" data-i18n="nav.research">Research</a></li>
+                <li><a href="${BASE}research/modules/multi-source-data-intelligence/">Module 1: Data Intelligence</a></li>
+                <li><a href="${BASE}data-sources/" data-i18n="nav.dataSources">Data Sources</a></li>
+                <li><a href="${BASE}maintenance/" data-i18n="footer.maintenance">System Status</a></li>
               </ul>
             </div>
             <div>
               <div class="footer-heading" data-i18n="footer.colLegal">Legal &amp; Governance</div>
               <ul class="footer-list">
-                <li><a href="/privacy/" data-i18n="footer.privacy">Privacy Policy</a></li>
-                <li><a href="/terms/" data-i18n="footer.terms">Terms &amp; Conditions</a></li>
-                <li><a href="/cookies/" data-i18n="footer.cookies">Cookie Preferences</a></li>
-                <li><a href="/consent/" data-i18n="footer.consentLink">Privacy Consent</a></li>
+                <li><a href="${BASE}privacy/" data-i18n="footer.privacy">Privacy Policy</a></li>
+                <li><a href="${BASE}terms/" data-i18n="footer.terms">Terms &amp; Conditions</a></li>
+                <li><a href="${BASE}cookies/" data-i18n="footer.cookies">Cookie Preferences</a></li>
+                <li><a href="${BASE}consent/" data-i18n="footer.consentLink">Privacy Consent</a></li>
               </ul>
             </div>
           </div>
@@ -153,7 +155,7 @@ export function renderSharedChrome() {
         <div class="cookie-banner__actions">
           <button type="button" id="cookie-accept-all" class="btn btn--primary btn--sm" data-i18n="consent.acceptAll">Accept All</button>
           <button type="button" id="cookie-reject-optional" class="btn btn--secondary btn--sm" data-i18n="consent.rejectOptional">Reject Optional</button>
-          <a href="/cookies/" class="btn btn--secondary btn--sm" data-i18n="consent.customize">Customize Preferences</a>
+          <a href="${BASE}cookies/" class="btn btn--secondary btn--sm" data-i18n="consent.customize">Customize Preferences</a>
         </div>
       </aside>
     `;

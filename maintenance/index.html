@@ -7,9 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/global.css" />
-  <link rel="stylesheet" href="/css/layout.css" />
-  <link rel="stylesheet" href="/css/components.css" />
+<link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
 </head>
 <body>
   <div id="site-header-mount"></div>
@@ -29,15 +29,15 @@
             <strong>Expected Availability:</strong> Confirmed maintenance windows will be posted here when scheduled.<br />
             <strong>Contact:</strong> [Placeholder: Official Support / Research Contact]
           </p>
-          <a href="/" class="btn btn--primary btn--sm" style="margin-top: 0.5rem;" data-i18n="errors.returnHome">Return Home</a>
+          <a href="../" class="btn btn--primary btn--sm" style="margin-top: 0.5rem;" data-i18n="errors.returnHome">Return Home</a>
         </div>
       </div>
     </section>
   </main>
   <div id="site-footer-mount"></div>
-  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="../js/main.js"></script>
   <script type="module">
-    import { apiClient } from '/js/api.js';
+    import { apiClient } from '../js/api.js';
     const box = document.getElementById('live-health-box');
     try {
       const h = await apiClient.getHealth();

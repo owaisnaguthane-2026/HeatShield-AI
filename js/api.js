@@ -1,3 +1,7 @@
+import { url } from './base.js';
+
+const API_BASE = (window.HEATSHIELD_API_BASE || url('api/v1')).replace(/\/$/, '');
+
 /**
  * Centralized API Client for HEATSHIELD AI
  * Enforces async/await, try/catch, and honest error propagation (no fake fallbacks).
@@ -41,10 +45,10 @@ async function request(endpoint, options = {}) {
 }
 
 export const apiClient = {
-  getHealth: () => request('/api/v1/health'),
+  getHealth: () => request(API_BASE + '/health'),
   getDatasets: (category = '') => {
     const qs = category ? `?category=${encodeURIComponent(category)}` : '';
-    return request(`/api/v1/datasets${qs}`);
+    return request(`${API_BASE}/datasets${qs}`);
   },
   getExplorerObservations: ({ bbox, zoom, dataset }) => {
     const params = new URLSearchParams({
@@ -52,10 +56,10 @@ export const apiClient = {
       zoom: String(zoom),
       dataset
     });
-    return request(`/api/v1/explorer/observations?${params.toString()}`);
+    return request(`${API_BASE}/explorer/observations?${params.toString()}`);
   },
   submitConsent: (payload) =>
-    request('/api/v1/consent', {
+    request(API_BASE + '/consent', {
       method: 'POST',
       body: JSON.stringify(payload)
     })

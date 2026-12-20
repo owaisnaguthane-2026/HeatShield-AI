@@ -1,3 +1,5 @@
+import { url } from './base.js';
+
 /**
  * Multilingual Localization Manager (Default: en-IN)
  * Supports: en-IN, en-US, en-GB, hi-IN, mr-IN
@@ -23,7 +25,7 @@ export function getCurrentLanguage() {
 export async function loadLanguage(lang) {
   const targetLang = SUPPORTED_LANGS.includes(lang) ? lang : 'en-IN';
   try {
-    const res = await fetch(`/locales/${targetLang}.json`);
+    const res = await fetch(url(`locales/${targetLang}.json`));
     if (!res.ok) throw new Error(`Locale ${targetLang} not found`);
     currentDict = await res.json();
     currentLang = targetLang;

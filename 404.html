@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <title>404 — Page Not Found | HEATSHIELD AI</title>
+  <script>
+    (function () {
+      var seg = window.location.pathname.split('/').filter(Boolean);
+      var base = window.location.hostname.endsWith('github.io') && seg.length ? '/' + seg[0] + '/' : '/';
+      window.location.replace(base + 'errors/404.html');
+    })();
+  </script>
+</head>
+<body>
+  <p>Page not found. <a href="./">Return Home</a></p>
+</body>
+</html>

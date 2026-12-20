@@ -1,4 +1,5 @@
 import { t } from './i18n.js';
+import { url } from './base.js';
 
 /**
  * Website-Wide Search Index
@@ -57,7 +58,7 @@ export function initSearch() {
         .slice(0, 8)
         .map(
           (item, idx) => `
-          <a href="${item.url}" class="search-item" role="option" data-index="${idx}">
+          <a href="${url(item.url)}" class="search-item" role="option" data-index="${idx}">
             <span class="search-item__title">${item.title}</span>
             <span class="search-item__meta">${item.category}</span>
           </a>
